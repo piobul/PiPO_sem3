@@ -8,6 +8,33 @@ namespace C6
     {
         static void Main(string[] args)
         {
+            GameApp game = new GameApp();
+
+            ConsoleKeyInfo keyinfo;
+            do
+            {
+                keyinfo = Console.ReadKey(true);
+                switch(keyinfo.Key)
+                {
+                    case ConsoleKey.Enter:
+                        game.EnterButton();
+                        break;
+
+                    case ConsoleKey.Escape:
+                        game.EscapeButton();
+                        break;
+
+                    case ConsoleKey.Tab:
+                        game.TabButton();
+                        break;
+
+                    default:
+                        break;
+                }
+
+            } while (keyinfo.Key != ConsoleKey.X);
+
+            /*
             // --- Czesc 1: wzorzec Stan ---
             GameApp game = new GameApp();
             game.EnterButton();             // menu -> gra
@@ -31,7 +58,7 @@ namespace C6
             // podmiana strategii w trakcie dzialania programu
             mySorter.SetAlgorithm(new SelectionSort());
             foreach (int i in mySorter.Sort(myList)) Console.Write(i + " ");
-            Console.WriteLine();
+            Console.WriteLine();*/
         }
     }
 }

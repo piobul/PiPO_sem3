@@ -6,7 +6,14 @@ namespace cw1
 {
     internal class Coffee : Drink
     {
-        public Coffee(string _name, int _calories) : base(_name, _calories) {}
+        private string roastLevel;
+
+        public Coffee(string _name, int _calories) : this(_name, _calories, "medium") { }
+
+        public Coffee(string _name, int _calories, string _roastLvl) : base(_name, _calories)
+        {
+            roastLevel = _roastLvl;
+        }
 
         public override string GetDrinkCategory()
         {
@@ -15,7 +22,7 @@ namespace cw1
 
         public override string ToString()
         {
-            return base.ToString();
+            return base.ToString() + ", Wypalenie: " + roastLevel;
         }
     }
 }
