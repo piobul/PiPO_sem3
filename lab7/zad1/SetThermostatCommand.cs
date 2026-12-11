@@ -18,7 +18,7 @@ namespace C7
 
         public void Execute()
         {
-            thermostat.TargetTemperature = 22;
+            thermostat.TargetTemperature = setTemperature;
         }
     }
 }
