@@ -1,23 +1,26 @@
-# Architektura Techniczna Projektu: *Kierownik Lodołamacza Atomowego*
+# Architektura Techniczna Projektu: *Icebreaker Inc.*
+> *"Keep the Core Cool. Keep the Route Open."*
+
+---
 
 ## 1. Stos Technologiczny i Środowisko
 
 * **Język i platforma:** C# 12 / .NET 8 (wieloplatformowy, kompilowany natywnie bez ciężkich zależności).
-* **Silnik renderowania 2D i UI:** `Raylib-cs` (lekki wrapper na bibliotekę Raylib) – pozwala na pełną kontrolę nad rysowaniem prymitywów, wykresów telemetrycznych w czasie rzeczywistym, schematów rurociągów oraz izometrycznej/heksagonalnej mapy Arktyki bez narzutu silników pokroju Unity.
+* **Silnik renderowania 2D i UI:** `Raylib-cs` (lekki wrapper na bibliotekę Raylib) – pozwala na pełną kontrolę nad rysowaniem prymitywów, wykresów telemetrycznych w czasie rzeczywistym, schematów rurociągów oraz mapy taktycznej Arktyki bez narzutu silników pokroju Unity.
 * **Serializacja danych i zapis stanu:** `System.Text.Json` (wbudowany w .NET) – służy do wczytywania definicji statków, kontraktów i parametrów paliwa z plików konfiguracyjnych (`config/*.json`) oraz zapisu stanu rozgrywki (`savegame.json`).
-* **Testy jednostkowe:** `xUnit` – osobny projekt `Icebreaker.Tests` weryfikujący poprawność bilansu cieplnego, przejść stanów reaktora oraz logiki wzorców niezależnie od interfejsu graficznego.
+* **Testy jednostkowe:** `xUnit` – osobny projekt `IcebreakerInc.Tests` weryfikujący poprawność bilansu cieplnego, przejść stanów reaktora oraz logiki wzorców niezależnie od interfejsu graficznego.
 
 ---
 
 ## 2. Podział na Warstwy i Zasady SOLID
 
-Projekt podzielony jest na dwa główne projekty w ramach jednej solucji (`Icebreaker.sln`), co rygorystycznie realizuje zasady **SRP** (Single Responsibility Principle) oraz **DIP** (Dependency Inversion Principle):
+Projekt podzielony jest na dwa główne projekty w ramach jednej solucji (`IcebreakerInc.sln`), co rygorystycznie realizuje zasady **SRP** (Single Responsibility Principle) oraz **DIP** (Dependency Inversion Principle):
 
-1. **`Icebreaker.Core` (Biblioteka klas – czysta logika symulacji):**
+1. **`IcebreakerInc.Core` (Biblioteka klas – czysta logika symulacji):**
    * Zawiera wyłącznie model fizyczny reaktora, termodynamikę, logikę mapy, AI, kontrakty oraz wszystkie wzorce projektowe.
    * **Zero zależności od biblioteki graficznej** (`Raylib-cs` nie jest tu nawet zaimportowany).
    * Udostępnia warstwie prezentacji prosty kontrakt poprzez wzorzec **Fasady**.
-2. **`Icebreaker.UI` (Aplikacja konsolowa/okienkowa oparta na `Raylib-cs`):**
+2. **`IcebreakerInc.UI2D` (Aplikacja okienkowa oparta na `Raylib-cs`):**
    * Odpowiada wyłącznie za pętlę renderowania, rysowanie wykresów ciśnienia i temperatury, obsługę kliknięć myszy na pulpicie sterowniczym oraz odtwarzanie efektów dźwiękowych alarmów.
 
 ---
@@ -43,7 +46,7 @@ W projekcie zastosowano **9 wzorców projektowych** z wszystkich trzech grup (ko
 * **Problem:** Interfejs graficzny potrzebuje dostępu do dziesiątek obiektów wewnętrznych (rdzeń, pompy, wytwornica pary, mapa, kolejka rozkazów), co doprowadziłoby do silnego sprzężenia UI z logiką fizyczną.
 * **Struktura klas:**
   * Klasa `SimulationFacade` udostępniająca wysokopoziomowe metody: `QueueCommand(IControlCommand cmd)`, `UndoLastCommand()`, `ExecuteTurn()`, `GetTelemetrySnapshot(): TelemetryDto` oraz `GetVisibleSectors(): List<IIceSectorData>`.
-* **Korzyść:** `Raylib-cs` komunikuje się wyłącznie z jedną klasą, a modyfikacja wzorów fizycznych wewnątrz `Icebreaker.Core` nie wymaga żadnych zmian w kodzie renderującym.
+* **Korzyść:** `Raylib-cs` komunikuje się wyłącznie z jedną klasą, a modyfikacja wzorów fizycznych wewnątrz `IcebreakerInc.Core` nie wymaga żadnych zmian w kodzie renderującym.
 
 #### 3. Dekorator (*Decorator*) — Modułowe ulepszenia kadłuba w porcie
 * **Problem:** Statek może posiadać dowolną kombinację ulepszeń (np. wzmocniony dziób + izolacja termiczna + zaawansowany sonar). Tworzenie osobnych klas dziedziczących dla każdej kombinacji doprowadziłoby do eksplozji podklas.
@@ -74,9 +77,9 @@ W projekcie zastosowano **9 wzorców projektowych** z wszystkich trzech grup (ko
 ### C. Wzorce Czynnościowe (Behavioral)
 
 #### 6. Stan (*State*) — Cykl życia i tryby pracy reaktora (Wzorzec Główny)
-* **Problem:** Reaktor zachowuje się zupełnie inaczej podczas zimnego rozruchu, normalnej pracy, przegrzania, zamarzania obiegu wtórnego oraz awaryjnego wygaszenia (`SCRAM`). Obsługa tego za pomocą instrukcji warunkowych `if/else` uczyniłaby klasę `NuclearReactor` nieczytelną.
+* **Problem:** Reaktor zachowuje się zupełnie inaczej podczas zimnego rozruchu, normalnej pracy, przegrzania, zamarzania obiegu wtórnego oraz awaryjnego wygaszenia (`SCRAM`). Obsługa tego za pomocą instrukcji warunkowych `if/else` uczyniłaby klasę `Reactor` nieczytelną.
 * **Struktura klas:**
-  * Interfejs `IReactorState` z metodami `UpdateThermodynamics(NuclearReactor ctx)`, `InsertRods(NuclearReactor ctx, double delta)` oraz `HandlePumpFailure(NuclearReactor ctx)`.
+  * Interfejs `IReactorState` z metodami `UpdateThermodynamics(Reactor ctx)`, `InsertRods(Reactor ctx, double delta)` oraz `HandlePumpFailure(Reactor ctx)`.
   * Konkretne stany: `ColdShutdownState`, `NormalOperationState`, `OverheatingAlertState`, `FrozenLoopState`, `ScramEmergencyState`.
 * **Korzyść:** Każda faza pracy reaktora jest zamknięta w osobnej klasie, a sam reaktor płynnie przełącza swój stan w odpowiedzi na przekroczenie progów temperatury i ciśnienia.
 
@@ -116,7 +119,7 @@ Każda tura w grze reprezentuje określony przedział czasu operacyjnego statku 
    * Po kliknięciu „Wykonaj turę” silnik wykonuje wszystkie zakolejkowane polecenia gracza (`Execute()`).
    * Jednocześnie dla pozostałych jednostek we flocie wywoływane są ich strategie sterowania (`IShipController.DecideTurnActions()`), które generują i wykonują analogiczny zestaw rozkazów dla kapitanów AI.
 3. **Generacja ciepła w rdzeniu (*State*):**
-   * `NuclearReactor` deleguje obliczenia do swojego aktualnego obiektu stanu (`IReactorState.UpdateThermodynamics()`).
+   * `Reactor` deleguje obliczenia do swojego aktualnego obiektu stanu (`IReactorState.UpdateThermodynamics()`).
    * Na podstawie wysunięcia prętów kontrolnych ($u_{rods} \in [0, 1]$), wzbogacenia i wypalenia paliwa (`Fuel`) obliczana jest aktualna moc cieplna $P_{thermal}$ ($MW_t$) oraz przyrost temperatury paliwa i chłodziwa.
 4. **Wymiana ciepła w obiegu pierwotnym i wtórnym (*Thermodynamics*):**
    * Pompy obiegu pierwotnego (`PrimaryLoop`) odbierają ciepło z rdzenia proporcjonalnie do swojego przepływu $\dot{m}_1$ i przekazują je do wytwornicy pary (`SteamGenerator`).

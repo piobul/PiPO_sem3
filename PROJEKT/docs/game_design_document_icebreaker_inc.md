@@ -1,13 +1,17 @@
-# Game Design Document (GDD): *Kierownik Lodołamacza Atomowego*
+# Game Design Document (GDD): *Icebreaker Inc.*
+> *"Keep the Core Cool. Keep the Route Open."*
+
+---
 
 ## 1. Wizja i Gatunek Gry
 
-* **Tytuł roboczy:** *Kierownik Lodołamacza Atomowego* (ang. *Nuclear Icebreaker Manager*)
-* **Gatunek:** Strategia ekonomiczna / symulator zarządzania załogą i reaktorem jądrowym w warunkach ekstremalnych (turowy z elementami czasu rzeczywistego/pauzy taktycznej).
-* **Inspiracje:** *Barotrauma* (zarządzanie podsystemami statku i sytuacjami kryzysowymi), *HighFleet* (surowy, analogowy interfejs oraz planowanie tras), *Frostpunk* (walka z ekstremalnym mrozem i trudne decyzje operacyjne).
+* **Tytuł oficjalny:** *Icebreaker Inc.*
+* **Tagline (hasło przewodnie):** *Keep the Core Cool. Keep the Route Open.*
+* **Gatunek:** Strategia ekonomiczna / symulator zarządzania załogą i reaktorem jądrowym w warunkach ekstremalnych (turowy z elementami pauzy taktycznej).
+* **Inspiracje:** *Barotrauma* (zarządzanie podsystemami statku i sytuacjami kryzysowymi), *HighFleet* (surowy, analogowy interfejs oraz planowanie tras), *Frostpunk* (walka z ekstremalnym mrozem i trudne decyzje operacyjne), *Software Inc.* (rozwój własnego przedsiębiorstwa i zarządzanie flotą).
 * **Główna pętla rozgrywki (Core Loop):** 
-  1. Przyjęcie kontraktu w porcie bazowym (Murmańsk / Arkhangelsk), uzupełnienie paliwa, utylizacja odpadów i rozbudowa statku.
-  2. Zaplanowanie trasy przez zamarznięte wody Arktyki z uwzględnieniem prognoz pogody i grubości lodu.
+  1. Przyjęcie kontraktu w porcie bazowym (Murmańsk / Archangielsk), uzupełnienie paliwa, utylizacja odpadów i rozbudowa statku.
+  2. Zaplanowanie trasy przez zamarznięte wody Arktyki z uwzględnieniem prognoz pogody i niepewności pomiarowej grubości lodu.
   3. Rejs i bieżące sterowanie reaktorem jądrowym (bilans mocy cieplnej, ciśnienia, pracy pomp, rozdział energii elektrycznej) oraz reagowanie na awarie i zatory lodowe.
   4. Dostarczenie ładunku, odbiór wynagrodzenia, rozwój floty i budowanie reputacji u frakcji.
 
@@ -15,9 +19,9 @@
 
 ## 2. Świat Gry, Frakcje i Narracja Środowiskowa
 
-Akcja toczy się na wodach Północnej Drogi Morskiej (Arktyka). Klimat budowany jest poprzez surowy, industrialny interfejs (wskaźniki analogowe, oscyloskopy, schematy rurociągów), komunikaty radiowe oraz raporty pogodowe.
+Akcja toczy się na wodach sprywatyzowanej Północnej Drogi Morskiej (Arktyka). Klimat budowany jest poprzez surowy, industrialny interfejs (wskaźniki analogowe, oscyloskopy, schematy rurociągów), komunikaty radiowe oraz raporty pogodowe.
 
-Gracz współpracuje z trzema głównymi frakcjami zlecającymi zadania, z których każda oferuje unikalne kontrakty oraz dedykowane zaplecze paliwowe i technologiczne:
+Gracz rozwija własną firmę żeglugową **Icebreaker Inc.** i współpracuje z trzema głównymi frakcjami zlecającymi zadania, z których każda oferuje unikalne kontrakty oraz dedykowane zaplecze paliwowe i technologiczne:
 1. **Konsorcjum Naftowe (Północne):** Płaci najwięcej, ale narzuca bardzo restrykcyjne terminy dostaw ciężkiego sprzętu w najtrudniej dostępne rejony. Udostępnia wysokowydajne, lecz wymagające paliwo **MOX** (*Mixed Oxide Fuel*).
 2. **Liga Transportowa:** Zleca masowe konwoje towarowe i eskortę statków handlowych; wymaga niezawodności i terminowości.
 3. **Instytut Polarny:** Zleca misje badawcze i zaopatrzeniowe dla odciętych stacji arktycznych. Wymaga rygorystycznego przestrzegania norm bezpieczeństwa radiologicznego (brak zrzutów skażonej wody, niski poziom promieniowania) i dostarcza stabilne, nisko wzbogacone paliwo **uranowe** (`UraniumFuel`).
@@ -39,6 +43,7 @@ Wygenerowana przez turbiny energia elektryczna ($MW_e$) jest rozdzielana pomięd
 * **Napęd główny (śruby napędowe):** Determinuje prędkość statku oraz siłę naporu podczas kruszenia pokrywy lodowej.
 * **Systemy grzewcze i odladzające:** Chronią rurociągi obiegu wtórnego i kadłub przed zamarzaniem.
 * **Radary i systemy nawigacyjne:** Zmniejszają niepewność pomiarową grubości lodu na trasie.
+* **Złącza zewnętrzne:** Umożliwiają zasilanie odciętych stacji polarnych w ramach kontraktów energetycznych.
 
 ### C. Nawigacja, Lód i Niepewność Pomiarowa (*Fog of War*)
 * Mapa podzielona jest na sektory o zróżnicowanej grubości pokrywy lodowej (od cienkiego lodu dryfującego po wieloletnie paki lodowe).
@@ -58,6 +63,7 @@ Wygenerowana przez turbiny energia elektryczna ($MW_e$) jest rozdzielana pomięd
 
 ## 4. Dekoracje i Elementy Audiowizualne (UI 2D)
 
+* **Ekran tytułowy:** Minimalistyczne logo **ICEBREAKER INC.** na tle schematu taktycznego Arktyki z podtytułem *"Keep the Core Cool. Keep the Route Open."* oraz dźwiękiem pracującej turbiny w tle.
 * **Pulpit sterowniczy reaktora:** Stylizowany na radzieckie i współczesne pulpity atomowe (wskaźniki wychyłowe, lampki ostrzegawcze, wykresy temperatury i ciśnienia w czasie rzeczywistym, przyciski w osłonach bezpieczeństwa).
 * **Widok taktyczny mapy:** Minimalistyczna mapa nawigacyjna Arktyki z zaznaczonymi izoliniami grubości lodu, pozycją statku oraz zasięgiem radaru.
 * **Udźwiękowienie (SFX):** Szum pomp chłodziwa zmieniający tonację wraz z obrotami, trzask kruszonego lodu, kliknięcia przełączników na pulpicie oraz charakterystyczne alarmy akustyczne przy przekroczeniu parametrów krytycznych.
