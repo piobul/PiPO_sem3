@@ -1,11 +1,11 @@
-# Game Design Document (GDD): *Icebreaker Inc.*
+# Game Design Document (GDD): *Boreal Iceworks*
 > *"Keep the Core Cool. Keep the Route Open."*
 
 ---
 
 ## 1. Wizja i Gatunek Gry
 
-* **Tytuł oficjalny:** *Icebreaker Inc.*
+* **Tytuł oficjalny:** *Boreal Iceworks*
 * **Tagline (hasło przewodnie):** *Keep the Core Cool. Keep the Route Open.*
 * **Gatunek:** Strategia ekonomiczna / symulator zarządzania załogą i reaktorem jądrowym w warunkach ekstremalnych (turowy z elementami pauzy taktycznej).
 * **Inspiracje:** *Barotrauma* (zarządzanie podsystemami statku i sytuacjami kryzysowymi), *HighFleet* (surowy, analogowy interfejs oraz planowanie tras), *Frostpunk* (walka z ekstremalnym mrozem i trudne decyzje operacyjne), *Software Inc.* (rozwój własnego przedsiębiorstwa i zarządzanie flotą).

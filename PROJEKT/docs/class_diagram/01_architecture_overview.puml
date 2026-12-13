@@ -6,7 +6,7 @@ skinparam linetype ortho
 hide empty members
 hide circle
 
-package "IcebreakerInc.UI2D (Raylib-cs)" #F4F6F9 {
+package "BorealIceworks.UI2D (Raylib-cs)" #F4F6F9 {
   class RaylibGameWindow {
     - facade : SimulationFacade
     + Run() : void
@@ -16,7 +16,7 @@ package "IcebreakerInc.UI2D (Raylib-cs)" #F4F6F9 {
   }
 }
 
-package "IcebreakerInc.Core (Facade & Root)" #EAF2F8 {
+package "BorealIceworks.Core (Facade & Root)" #EAF2F8 {
   class SimulationFacade {
     - company : Company
     - map : ArcticMap

@@ -1,4 +1,4 @@
-# Architektura Techniczna Projektu: *Icebreaker Inc.*
+# Architektura Techniczna Projektu: *Boreal Iceworks*
 > *"Keep the Core Cool. Keep the Route Open."*
 
 ---
@@ -8,19 +8,19 @@
 * **Język i platforma:** C# 12 / .NET 8 (wieloplatformowy, kompilowany natywnie bez ciężkich zależności).
 * **Silnik renderowania 2D i UI:** `Raylib-cs` (lekki wrapper na bibliotekę Raylib) – pozwala na pełną kontrolę nad rysowaniem prymitywów, wykresów telemetrycznych w czasie rzeczywistym, schematów rurociągów oraz mapy taktycznej Arktyki bez narzutu silników pokroju Unity.
 * **Serializacja danych i zapis stanu:** `System.Text.Json` (wbudowany w .NET) – służy do wczytywania definicji statków, kontraktów i parametrów paliwa z plików konfiguracyjnych (`config/*.json`) oraz zapisu stanu rozgrywki (`savegame.json`).
-* **Testy jednostkowe:** `xUnit` – osobny projekt `IcebreakerInc.Tests` weryfikujący poprawność bilansu cieplnego, przejść stanów reaktora oraz logiki wzorców niezależnie od interfejsu graficznego.
+* **Testy jednostkowe:** `xUnit` – osobny projekt `BorealIceworks.Tests` weryfikujący poprawność bilansu cieplnego, przejść stanów reaktora oraz logiki wzorców niezależnie od interfejsu graficznego.
 
 ---
 
 ## 2. Podział na Warstwy i Zasady SOLID
 
-Projekt podzielony jest na dwa główne projekty w ramach jednej solucji (`IcebreakerInc.sln`), co rygorystycznie realizuje zasady **SRP** (Single Responsibility Principle) oraz **DIP** (Dependency Inversion Principle):
+Projekt podzielony jest na dwa główne projekty w ramach jednej solucji (`BorealIceworks.sln`), co rygorystycznie realizuje zasady **SRP** (Single Responsibility Principle) oraz **DIP** (Dependency Inversion Principle):
 
-1. **`IcebreakerInc.Core` (Biblioteka klas – czysta logika symulacji):**
+1. **`BorealIceworks.Core` (Biblioteka klas – czysta logika symulacji):**
    * Zawiera wyłącznie model fizyczny reaktora, termodynamikę, logikę mapy, AI, kontrakty oraz wszystkie wzorce projektowe.
    * **Zero zależności od biblioteki graficznej** (`Raylib-cs` nie jest tu nawet zaimportowany).
    * Udostępnia warstwie prezentacji prosty kontrakt poprzez wzorzec **Fasady**.
-2. **`IcebreakerInc.UI2D` (Aplikacja okienkowa oparta na `Raylib-cs`):**
+2. **`BorealIceworks.UI2D` (Aplikacja okienkowa oparta na `Raylib-cs`):**
    * Odpowiada wyłącznie za pętlę renderowania, rysowanie wykresów ciśnienia i temperatury, obsługę kliknięć myszy na pulpicie sterowniczym oraz odtwarzanie efektów dźwiękowych alarmów.
 
 ---
